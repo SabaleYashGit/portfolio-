@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Yash Sabale - Cloud & DevOps Engineer Portfolio | Linux, AWS, Kubernetes, Terraform, Docker">
+<meta name="keywords" content="DevOps Engineer, Cloud Engineer, AWS, Kubernetes, Docker, Linux, Terraform, SRE">
+<meta property="og:title" content="Yash Sabale | Cloud & DevOps Engineer">
+<meta property="og:description" content="Building Future Cloud Systems — Linux, AWS, Kubernetes, DevOps">
+<meta property="og:type" content="website">
+<title>Yash Sabale | Cloud & DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#00f5d4;
+  --accent2:#7b2fff;
+  --bg:#050a0f;
+  --surface:rgba(255,255,255,0.04);
+  --border:rgba(0,245,212,0.15);
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --font-display:'Syne',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --glow:0 0 40px rgba(0,245,212,0.15);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:difference}
+body:hover .cursor{opacity:1}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:#000;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-mono)}
+.loader-line{color:var(--accent);font-size:clamp(10px,1.5vw,14px);margin:4px 0;opacity:0;animation:fadeIn 0.4s forwards}
+.loader-line:nth-child(1){animation-delay:0.2s}
+.loader-line:nth-child(2){animation-delay:0.7s}
+.loader-line:nth-child(3){animation-delay:1.2s}
+.loader-line:nth-child(4){animation-delay:1.7s}
+.loader-line:nth-child(5){color:#fff;font-size:clamp(16px,3vw,28px);font-weight:700;animation-delay:2.2s}
+.loader-bar{width:280px;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;margin-top:30px;overflow:hidden}
+.loader-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:load 2.5s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-mono);font-size:14px;color:var(--accent);letter-spacing:0.3em;font-weight:700}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.2s;font-family:var(--font-mono)}
+.nav-links a:hover{color:var(--accent)}
+.nav-status{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--accent)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+/* CANVAS BG */
+canvas#bg{position:fixed;inset:0;z-index:-1;opacity:0.4}
+
+/* SECTIONS */
+section{padding:clamp(60px,10vw,120px) clamp(20px,5vw,60px);max-width:1400px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:11px;letter-spacing:0.4em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+h2.section-title{font-size:clamp(36px,6vw,80px);font-weight:800;line-height:0.95;letter-spacing:-0.04em;margin-bottom:48px}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;max-width:none;width:100%;padding-left:clamp(20px,6vw,80px);padding-right:clamp(20px,6vw,80px)}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1400px;margin:0 auto;width:100%;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:rgba(0,245,212,0.05);padding:10px 20px;border-radius:100px;font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:32px}
+.hero-title{font-size:clamp(50px,7vw,100px);font-weight:800;line-height:0.9;letter-spacing:-0.05em}
+.hero-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(14px,1.5vw,18px);color:var(--muted);line-height:1.8;margin-top:24px;max-width:500px;font-family:var(--font-mono)}
+.hero-btns{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;font-weight:700;border-radius:12px;text-decoration:none;font-size:14px;letter-spacing:0.05em;transition:transform 0.2s,box-shadow 0.2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,245,212,0.3)}
+.btn-outline{padding:14px 32px;border:1px solid var(--border);color:var(--accent);font-weight:700;border-radius:12px;text-decoration:none;font-size:14px;letter-spacing:0.05em;background:var(--surface);backdrop-filter:blur(10px);transition:all 0.2s}
+.btn-outline:hover{background:rgba(0,245,212,0.1);transform:translateY(-2px)}
+
+/* DASHBOARD CARD */
+.dashboard-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:28px;padding:32px;backdrop-filter:blur(20px);box-shadow:var(--glow)}
+.db-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:20px;margin-bottom:28px}
+.db-dots{display:flex;gap:8px}
+.db-dot{width:12px;height:12px;border-radius:50%}
+.skill-bar{margin-bottom:20px}
+.skill-bar-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;font-family:var(--font-mono)}
+.skill-bar-track{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.5s cubic-bezier(0.16,1,0.3,1)}
+.mission-box{background:rgba(0,245,212,0.05);border:1px solid var(--border);border-radius:20px;padding:24px;margin-top:24px}
+
+/* CARDS */
+.card-grid{display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;backdrop-filter:blur(10px);transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--border);box-shadow:var(--glow)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:0}
+.stat-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px 20px;text-align:center;backdrop-filter:blur(10px)}
+.stat-icon{font-size:32px;margin-bottom:12px}
+.stat-val{font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--accent);line-height:1;font-family:var(--font-mono)}
+.stat-label{font-size:12px;color:var(--muted);margin-top:8px;font-family:var(--font-mono)}
+
+/* TERMINAL */
+.terminal{background:#000;border:1px solid rgba(0,245,212,0.2);border-radius:20px;overflow:hidden;font-family:var(--font-mono)}
+.terminal-bar{background:#111;padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.t-dot{width:12px;height:12px;border-radius:50%}
+.terminal-title{font-size:12px;color:var(--muted);margin-left:10px}
+.terminal-body{padding:20px;height:280px;overflow-y:auto;font-size:13px;line-height:1.8}
+.terminal-body::-webkit-scrollbar{width:4px}
+.terminal-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.t-sys{color:var(--muted)}
+.t-input{color:var(--accent)}
+.t-output{color:#a0aec0;white-space:pre-wrap}
+.t-error{color:#fc8181}
+.terminal-input-row{border-top:1px solid rgba(255,255,255,0.05);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.t-prompt{color:var(--accent);font-size:14px}
+.terminal-input-row input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:13px}
+.terminal-input-row input::placeholder{color:#2d3748}
+.t-run{padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:rgba(0,245,212,0.1);color:var(--accent);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font-mono);letter-spacing:0.1em}
+.t-run:hover{background:rgba(0,245,212,0.2)}
+
+/* SCREENSHOTS GALLERY */
+.screenshots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.screenshot{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#0a0a0a;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer}
+.screenshot:hover{transform:scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.screenshot-header{background:#1a1a1a;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.screenshot-dots{display:flex;gap:5px}
+.screenshot-dot{width:10px;height:10px;border-radius:50%}
+.screenshot-label{font-family:var(--font-mono);font-size:10px;color:#555;margin-left:6px}
+.screenshot-content{padding:0;font-family:var(--font-mono);font-size:11px;line-height:1.6}
+.aws-console{background:#232f3e;padding:20px}
+.aws-nav{background:#1a242f;padding:8px 16px;display:flex;align-items:center;gap:16px;margin-bottom:16px;border-radius:6px}
+.aws-logo{color:#ff9900;font-weight:700;font-size:16px}
+.aws-nav span{color:#aaa;font-size:10px}
+.aws-content{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aws-widget{background:#1a242f;border-radius:8px;padding:12px;border:1px solid rgba(255,153,0,0.2)}
+.aws-widget-title{color:#ff9900;font-size:9px;letter-spacing:0.1em;margin-bottom:8px}
+.aws-widget-val{color:#fff;font-size:22px;font-weight:700}
+.aws-widget-sub{color:#666;font-size:9px;margin-top:2px}
+.linux-term{background:#1e1e1e;padding:16px}
+.linux-line{margin:2px 0}
+.linux-line .cmd{color:#98c379}
+.linux-line .out{color:#abb2bf}
+.linux-line .err{color:#e06c75}
+.linux-line .comment{color:#5c6370;font-style:italic}
+.k8s-dash{background:#0d1117;padding:16px}
+.k8s-header{color:#58a6ff;font-size:11px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #30363d}
+.k8s-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:10px}
+.k8s-name{color:#c9d1d9}
+.k8s-ready{color:#3fb950}
+.k8s-status{background:#1f6feb;color:#58a6ff;padding:1px 6px;border-radius:3px;font-size:9px}
+.docker-term{background:#1e1e1e;padding:16px}
+.grafana-dash{background:#111217;padding:16px}
+.grafana-title{color:#e6750b;font-size:11px;margin-bottom:10px}
+.grafana-graph{height:70px;display:flex;align-items:flex-end;gap:3px}
+.grafana-bar{background:linear-gradient(to top,#e6750b,#ff9900);border-radius:2px 2px 0 0;min-width:6px;transition:height 0.5s}
+.cicd-term{background:#0d1117;padding:16px}
+.cicd-step{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:10px}
+.cicd-check{color:#3fb950;width:14px}
+.cicd-spin{color:#ffa657}
+.cicd-label{color:#c9d1d9}
+.tf-term{background:#1e1e1e;padding:16px;font-size:10px}
+.tf-line{margin:2px 0;color:#abb2bf}
+.tf-added{color:#3fb950}
+.tf-changed{color:#ffa657}
+.tf-resource{color:#61afef}
+
+/* GITHUB STATS */
+.github-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.github-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;backdrop-filter:blur(10px)}
+.github-stat-title{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.2em;margin-bottom:16px}
+.contribution-grid{display:grid;grid-template-columns:repeat(26,1fr);gap:2px}
+.contrib-cell{aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,0.05)}
+.contrib-1{background:rgba(0,245,212,0.2)}
+.contrib-2{background:rgba(0,245,212,0.4)}
+.contrib-3{background:rgba(0,245,212,0.6)}
+.contrib-4{background:rgba(0,245,212,0.9)}
+.repo-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;font-family:var(--font-mono)}
+.repo-name{color:var(--accent)}
+.repo-lang{color:var(--muted)}
+.repo-stars{color:#fbbf24}
+
+/* AI CHATBOT */
+.chatbot{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px)}
+.chat-header{padding:18px 24px;background:rgba(0,245,212,0.05);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:16px}
+.chat-name{font-weight:700;font-size:14px}
+.chat-online{font-size:11px;color:var(--accent);font-family:var(--font-mono)}
+.chat-messages{height:260px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.msg{max-width:80%;font-size:13px;line-height:1.6;padding:10px 14px;border-radius:12px}
+.msg-bot{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);align-self:flex-start;font-family:var(--font-mono);color:#ccc}
+.msg-user{background:linear-gradient(135deg,rgba(0,245,212,0.15),rgba(123,47,255,0.15));border:1px solid var(--border);align-self:flex-end;color:var(--text)}
+.chat-input-row{border-top:1px solid var(--border);padding:14px 20px;display:flex;gap:10px}
+.chat-input-row input{flex:1;background:none;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 14px;color:#fff;font-family:var(--font-mono);font-size:12px;outline:none}
+.chat-input-row input:focus{border-color:var(--border)}
+.chat-send{padding:10px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#000;font-weight:700;cursor:pointer;font-size:12px;font-family:var(--font-mono)}
+.chat-send:hover{opacity:0.9}
+.chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid rgba(255,255,255,0.05)}
+.chat-chip{padding:5px 12px;border:1px solid var(--border);border-radius:100px;font-size:11px;color:var(--accent);cursor:pointer;font-family:var(--font-mono);background:rgba(0,245,212,0.03);transition:all 0.2s}
+.chat-chip:hover{background:rgba(0,245,212,0.1)}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 14px}
+.typing span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:typing 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}
+.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:60px}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent)}
+.timeline-item{position:relative;margin-bottom:36px}
+.timeline-dot{position:absolute;left:-50px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--border);background:var(--bg);transition:all 0.3s}
+.timeline-dot.done{border-color:var(--accent);background:rgba(0,245,212,0.1)}
+.timeline-content{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px 24px;transition:border-color 0.3s}
+.timeline-content:hover{border-color:var(--border)}
+.timeline-year{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:6px}
+.timeline-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.timeline-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ROADMAP */
+.roadmap{display:flex;gap:0;position:relative;margin-top:40px}
+.roadmap::before{content:'';position:absolute;top:28px;left:28px;right:28px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0.3}
+.roadmap-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.roadmap-node{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid;position:relative;z-index:1;transition:all 0.3s}
+.roadmap-node.done{border-color:var(--accent);background:rgba(0,245,212,0.15)}
+.roadmap-node.todo{border-color:rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);opacity:0.4}
+.roadmap-check{position:absolute;top:-3px;right:-3px;width:18px;height:18px;background:#22c55e;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;color:#000;font-weight:900}
+.roadmap-label{font-size:11px;font-family:var(--font-mono);text-align:center}
+.roadmap-label.done{color:var(--accent)}
+.roadmap-label.todo{color:var(--muted)}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card{background:var(--surface);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;transition:all 0.3s}
+.skill-card:hover{border-color:var(--border);transform:translateY(-3px)}
+.skill-icon-box{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(0,245,212,0.2),rgba(123,47,255,0.2));margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.skill-name{font-size:15px;font-weight:700;margin-bottom:6px}
+.skill-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* AWS CARDS */
+.aws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.aws-card{border:1px solid rgba(255,153,0,0.15);border-radius:16px;padding:24px;background:rgba(255,153,0,0.03);cursor:pointer;transition:all 0.3s}
+.aws-card:hover,.aws-card.active{border-color:rgba(255,153,0,0.4);background:rgba(255,153,0,0.07);transform:translateY(-3px)}
+.aws-card-icon{font-size:32px;margin-bottom:12px}
+.aws-card-name{font-size:18px;font-weight:800;color:#ff9900}
+.aws-card-full{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:12px}
+.aws-card-desc{font-size:12px;color:var(--text);line-height:1.7;display:none}
+.aws-card.active .aws-card-desc{display:block}
+
+/* ARCH GALLERY */
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.arch-card{border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,0.08);background:var(--surface);transition:all 0.3s}
+.arch-card:hover{transform:translateY(-3px);border-color:var(--border)}
+.arch-diagram{border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.06);padding:20px;margin-bottom:16px;font-family:var(--font-mono);font-size:10px;line-height:1.8;color:#aaa;overflow:hidden}
+.arch-title{font-size:18px;font-weight:700;margin-bottom:8px}
+.arch-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.arch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.arch-tag{padding:3px 10px;border-radius:100px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);font-size:10px;color:var(--muted);font-family:var(--font-mono)}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cert-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;text-align:center;transition:all 0.3s}
+.cert-card:hover{border-color:var(--border);transform:translateY(-3px)}
+.cert-icon{font-size:40px;margin-bottom:12px}
+.cert-name{font-size:14px;font-weight:700;margin-bottom:8px}
+.cert-status{font-size:11px;padding:4px 12px;border-radius:100px;font-family:var(--font-mono)}
+.cert-done{background:rgba(34,197,94,0.15);color:#22c55e}
+.cert-wip{background:rgba(251,191,36,0.15);color:#fbbf24}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;transition:all 0.3s}
+.testi-card:hover{border-color:var(--border)}
+.testi-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#000;flex-shrink:0}
+.testi-info{flex:1}
+.testi-name{font-size:15px;font-weight:700}
+.testi-role{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--font-mono)}
+.testi-text{font-size:13px;color:#94a3b8;line-height:1.8;margin-top:16px}
+.stars{color:#fbbf24;font-size:12px;margin-top:12px;letter-spacing:2px}
+
+/* RESUME */
+.resume-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.resume-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:24px;position:relative;transition:all 0.3s;cursor:pointer}
+.resume-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--glow)}
+.resume-badge{position:absolute;top:14px;right:14px;font-size:10px;padding:3px 10px;border-radius:100px;background:rgba(0,245,212,0.1);color:var(--accent);border:1px solid var(--border);font-family:var(--font-mono)}
+.resume-icon{font-size:42px;margin-bottom:16px}
+.resume-label{font-size:18px;font-weight:800;margin-bottom:8px}
+.resume-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.resume-btn{margin-top:16px;width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(0,245,212,0.05);color:var(--accent);font-family:var(--font-mono);font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s}
+.resume-btn:hover{background:rgba(0,245,212,0.15)}
+
+/* AI RESUME */
+.ai-drop{border:2px dashed var(--border);border-radius:20px;padding:48px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(0,245,212,0.02)}
+.ai-drop:hover{border-color:var(--accent);background:rgba(0,245,212,0.05)}
+.ai-drop-icon{font-size:48px;margin-bottom:16px}
+.ai-result{margin-top:24px;background:#000;border:1px solid var(--border);border-radius:16px;padding:24px;font-family:var(--font-mono);font-size:12px;color:#a0aec0;line-height:1.8;white-space:pre-wrap;display:none}
+
+/* CONTACT */
+#contact{max-width:none;width:100%;text-align:center;padding-left:clamp(20px,6vw,80px);padding-right:clamp(20px,6vw,80px)}
+.contact-inner{max-width:900px;margin:0 auto}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+.contact-link{padding:14px 28px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.2s;font-family:var(--font-mono)}
+.contact-link:hover{transform:translateY(-3px)}
+.cl-email{background:rgba(0,245,212,0.1);border:1px solid var(--border);color:var(--accent)}
+.cl-phone{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#22c55e}
+.cl-gh{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff}
+.cl-li{background:rgba(10,102,194,0.15);border:1px solid rgba(10,102,194,0.3);color:#60a5fa}
+
+/* SECURITY */
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sec-card{background:var(--surface);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;transition:all 0.3s}
+.sec-card:hover{border-color:var(--border);transform:translateY(-3px)}
+
+/* LAB */
+.lab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lab-card{background:var(--surface);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px;transition:all 0.3s}
+.lab-card:hover{border-color:var(--border);transform:translateY(-2px)}
+.lab-icon{font-size:32px;margin-bottom:10px}
+.lab-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.lab-desc{font-size:11px;color:var(--muted)}
+
+/* STATUS PANEL */
+.status-panel{position:fixed;bottom:24px;right:24px;z-index:50;background:rgba(0,0,0,0.85);border:1px solid var(--border);border-radius:16px;padding:16px 20px;backdrop-filter:blur(20px);font-family:var(--font-mono);font-size:11px}
+.status-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.status-row:last-child{margin-bottom:0}
+.s-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.s-green{background:#22c55e;animation:pulse 1.5s infinite}
+.s-yellow{background:#fbbf24;animation:pulse 1.5s 0.5s infinite}
+.s-cyan{background:var(--accent);animation:pulse 1.5s 1s infinite}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,0.06);padding:32px clamp(20px,5vw,60px);text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .screenshots-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .aws-grid{grid-template-columns:1fr}
+  .arch-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+  .resume-grid{grid-template-columns:repeat(2,1fr)}
+  .sec-grid{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:repeat(2,1fr)}
+  .github-grid{grid-template-columns:1fr}
+  .roadmap{flex-wrap:wrap;justify-content:center}
+  .roadmap::before{display:none}
+  nav .nav-links{display:none}
+  .status-panel{display:none}
+  .cursor,.cursor-ring{display:none}
+  .hero-title{font-size:clamp(38px,10vw,60px)}
+  h2.section-title{font-size:clamp(28px,8vw,50px)}
+}
+@media(max-width:480px){
+  .skills-grid{grid-template-columns:1fr}
+  .resume-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:1fr}
+}
+
+/* THEME SWITCHER */
+.themes{display:flex;gap:8px}
+.theme-btn{width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;transition:all 0.2s;border:2px solid transparent}
+.theme-btn:hover,.theme-btn.active{transform:scale(1.3);border-color:rgba(255,255,255,0.5)}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-line">$ INITIALIZING CLOUD SYSTEMS...</div>
+  <div class="loader-line">$ LOADING INFRASTRUCTURE MODULES...</div>
+  <div class="loader-line">$ AUTHENTICATING CREDENTIALS...</div>
+  <div class="loader-line">$ DEPLOYING PORTFOLIO...</div>
+  <div class="loader-line">WELCOME — YASH SABALE ▮</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- BG CANVAS -->
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YASH.DEV</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#chatbot">AI Chat</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="themes" id="themes"></div>
+    <div class="nav-status"><div class="pulse"></div>ONLINE</div>
+  </div>
+</nav>
+
+<!-- STATUS PANEL -->
+<div class="status-panel">
+  <div class="status-row"><div class="s-dot s-green"></div><span style="color:#22c55e">SYSTEM: ONLINE</span></div>
+  <div class="status-row"><div class="s-dot s-yellow"></div><span style="color:#fbbf24">AWS LEARNING: ACTIVE</span></div>
+  <div class="status-row"><div class="s-dot s-cyan"></div><span style="color:var(--accent)">DEVOPS LAB: RUNNING</span></div>
+</div>
+
+<!-- HERO -->
+<section id="hero" style="max-width:none">
+<div class="hero-inner">
+  <div class="reveal">
+    <div class="hero-badge"><div class="pulse"></div>Cloud • DevOps • Infrastructure Engineer</div>
+    <h1 class="hero-title">Building<br><span>Future Cloud</span><br>Systems</h1>
+    <p class="hero-sub" style="font-family:'Space Mono',monospace">Passionate Cloud & DevOps Engineer focused on Linux, AWS, Networking, Automation & Infrastructure Operations.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Explore Projects</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+      <a href="#chatbot" class="btn-outline" style="background:rgba(123,47,255,0.1);border-color:rgba(123,47,255,0.3);color:#a78bfa">Ask AI About Me</a>
+    </div>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <div class="dashboard-card">
+      <div class="db-header">
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-family:'Space Mono',monospace">Infrastructure Dashboard</div>
+          <div style="font-size:20px;font-weight:800;margin-top:4px">Cloud Operations</div>
+        </div>
+        <div class="db-dots">
+          <div class="db-dot" style="background:#ff5f57"></div>
+          <div class="db-dot" style="background:#febc2e"></div>
+          <div class="db-dot" style="background:#28c840"></div>
+        </div>
+      </div>
+      <div id="skillBars"></div>
+      <div class="mission-box">
+        <div style="font-size:11px;color:var(--accent);font-family:'Space Mono',monospace;margin-bottom:8px">CURRENT MISSION</div>
+        <div style="font-size:18px;font-weight:800;line-height:1.3">Becoming a World-Class Cloud & DevOps Engineer.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+<section style="max-width:none;padding-left:clamp(20px,6vw,80px);padding-right:clamp(20px,6vw,80px)">
+<div style="max-width:1400px;margin:0 auto">
+<div class="stats-grid reveal">
+  <div class="stat-card"><div class="stat-icon">🐧</div><div class="stat-val" data-target="50" data-suffix="+">0+</div><div class="stat-label">Linux Labs</div></div>
+  <div class="stat-card"><div class="stat-icon">🌐</div><div class="stat-val" data-target="100" data-suffix="+">0+</div><div class="stat-label">Network Configs</div></div>
+  <div class="stat-card"><div class="stat-icon">☁️</div><div class="stat-val" data-target="20" data-suffix="+">0+</div><div class="stat-label">AWS Tasks</div></div>
+  <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-val" data-target="500" data-suffix="+">0+</div><div class="stat-label">Hours Learning</div></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="max-width:1400px">
+  <div class="section-label reveal">About Me</div>
+  <h2 class="section-title reveal">Disciplined.<br><span style="color:var(--muted)">Focused. Future-Driven.</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" class="reveal">
+    <div class="card" style="grid-column:1">
+      <p style="font-size:16px;line-height:1.9;color:#94a3b8">I am a Computer Science undergraduate passionate about Linux, Networking, AWS Cloud, DevOps, and Infrastructure Engineering. My mission is to build scalable, secure, and intelligent cloud systems for the future.</p>
+      <p style="margin-top:20px;font-size:14px;line-height:1.9;color:var(--muted)">With hands-on learning in Linux, AWS, networking, and automation, I continuously improve my technical capabilities and operational mindset.</p>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="card reveal-delay-1"><div style="font-size:11px;color:var(--accent);font-family:'Space Mono',monospace;letter-spacing:0.2em">CGPA</div><div style="font-size:32px;font-weight:800;margin-top:8px">8.45</div></div>
+      <div class="card reveal-delay-2"><div style="font-size:11px;color:var(--accent);font-family:'Space Mono',monospace;letter-spacing:0.2em">DEGREE</div><div style="font-size:18px;font-weight:700;margin-top:8px">B.Sc Computer Science</div></div>
+      <div class="card reveal-delay-3"><div style="font-size:11px;color:var(--accent);font-family:'Space Mono',monospace;letter-spacing:0.2em">SPECIALIZATION</div><div style="font-size:18px;font-weight:700;margin-top:8px">Cloud & DevOps</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS / REAL WORK -->
+<section id="projects" style="max-width:1400px">
+  <div class="section-label reveal">Real Work</div>
+  <h2 class="section-title reveal">Live Screenshots &<br>Actual Terminal Output</h2>
+  <div class="screenshots-grid reveal">
+
+    <!-- AWS Console -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">AWS Console — EC2 Dashboard</span>
+      </div>
+      <div class="screenshot-content aws-console">
+        <div class="aws-nav">
+          <span class="aws-logo">aws</span>
+          <span>EC2 › Instances</span>
+          <span style="margin-left:auto;color:#ff9900">ap-south-1 ▾</span>
+        </div>
+        <div class="aws-content">
+          <div class="aws-widget"><div class="aws-widget-title">RUNNING INSTANCES</div><div class="aws-widget-val">3</div><div class="aws-widget-sub">↑ 2 from last week</div></div>
+          <div class="aws-widget"><div class="aws-widget-title">ELASTIC IPs</div><div class="aws-widget-val">2</div><div class="aws-widget-sub">In use</div></div>
+          <div class="aws-widget"><div class="aws-widget-title">S3 BUCKETS</div><div class="aws-widget-val">5</div><div class="aws-widget-sub">3.2 GB total</div></div>
+          <div class="aws-widget"><div class="aws-widget-title">IAM USERS</div><div class="aws-widget-val">4</div><div class="aws-widget-sub">MFA enabled</div></div>
+        </div>
+        <div style="margin-top:12px;background:#1a242f;border-radius:6px;padding:10px">
+          <div style="color:#ff9900;font-size:9px;margin-bottom:6px">INSTANCE LIST</div>
+          <div style="color:#3fb950;font-size:9px;margin:3px 0">● i-0a1b2c3d  t2.micro  web-server-01  running</div>
+          <div style="color:#3fb950;font-size:9px;margin:3px 0">● i-0e4f5a6b  t2.small  app-server-01  running</div>
+          <div style="color:#fbbf24;font-size:9px;margin:3px 0">● i-0c7d8e9f  t2.micro  test-server     stopped</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linux Terminal -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">Linux Terminal — System Admin</span>
+      </div>
+      <div class="screenshot-content linux-term">
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ uname -a</span></div>
+        <div class="linux-line"><span class="out">Linux ubuntu-server 5.15.0-91-generic #101-Ubuntu SMP x86_64</span></div>
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ df -h</span></div>
+        <div class="linux-line"><span class="out">Filesystem   Size  Used Avail Use%</span></div>
+        <div class="linux-line"><span class="out">/dev/sda1     50G   12G   36G  25%  /</span></div>
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ free -h</span></div>
+        <div class="linux-line"><span class="out">              total  used   free</span></div>
+        <div class="linux-line"><span class="out">Mem:          15Gi   4.2Gi  9.8Gi</span></div>
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ ps aux | grep nginx</span></div>
+        <div class="linux-line"><span class="out">www-data  1234  0.0  0.1  nginx: master</span></div>
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ systemctl status nginx</span></div>
+        <div class="linux-line"><span class="out">● nginx.service - nginx HTTP Server</span></div>
+        <div class="linux-line"><span class="out">   Active: <span style="color:#3fb950">active (running)</span> since Mon 2025-01-20</span></div>
+        <div class="linux-line"><span class="cmd">yash@ubuntu:~$ cat /etc/hosts | head -5</span></div>
+        <div class="linux-line"><span class="out">127.0.0.1  localhost</span></div>
+        <div class="linux-line"><span class="comment"># All good. Server running 24/7</span></div>
+      </div>
+    </div>
+
+    <!-- Kubernetes Dashboard -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">Kubernetes — kubectl output</span>
+      </div>
+      <div class="screenshot-content k8s-dash">
+        <div class="k8s-header">$ kubectl get all -n production</div>
+        <div class="k8s-row"><span class="k8s-name">NAME</span><span class="k8s-ready">READY</span><span>STATUS</span><span>AGE</span></div>
+        <div class="k8s-row"><span class="k8s-name">pod/web-app-7d9f-xk2p</span><span class="k8s-ready">1/1</span><span class="k8s-status">Running</span><span style="color:#666">2d</span></div>
+        <div class="k8s-row"><span class="k8s-name">pod/web-app-7d9f-mn4q</span><span class="k8s-ready">1/1</span><span class="k8s-status">Running</span><span style="color:#666">2d</span></div>
+        <div class="k8s-row"><span class="k8s-name">pod/redis-5c6d-pq9r</span><span class="k8s-ready">1/1</span><span class="k8s-status">Running</span><span style="color:#666">5d</span></div>
+        <div class="k8s-row" style="margin-top:8px"><span class="k8s-name">service/web-app-svc</span><span style="color:#aaa">ClusterIP</span><span style="color:#aaa">80/TCP</span><span style="color:#666">5d</span></div>
+        <div class="k8s-row"><span class="k8s-name">service/redis-svc</span><span style="color:#aaa">ClusterIP</span><span style="color:#aaa">6379</span><span style="color:#666">5d</span></div>
+        <div class="k8s-header" style="margin-top:12px">$ kubectl get nodes</div>
+        <div class="k8s-row"><span class="k8s-name">master-node</span><span class="k8s-ready">Ready</span><span style="color:#58a6ff">control-plane</span><span style="color:#666">7d</span></div>
+        <div class="k8s-row"><span class="k8s-name">worker-node-01</span><span class="k8s-ready">Ready</span><span style="color:#aaa">&lt;none&gt;</span><span style="color:#666">7d</span></div>
+        <div class="k8s-row"><span class="k8s-name">worker-node-02</span><span class="k8s-ready">Ready</span><span style="color:#aaa">&lt;none&gt;</span><span style="color:#666">7d</span></div>
+      </div>
+    </div>
+
+    <!-- Docker -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">Docker — Container Management</span>
+      </div>
+      <div class="screenshot-content docker-term">
+        <div class="linux-term" style="padding:14px">
+          <div class="linux-line"><span class="cmd">$ docker-compose up -d</span></div>
+          <div class="linux-line"><span class="out">Creating network "app_default"</span></div>
+          <div class="linux-line"><span class="out">Creating db     ... <span style="color:#3fb950">done</span></span></div>
+          <div class="linux-line"><span class="out">Creating redis  ... <span style="color:#3fb950">done</span></span></div>
+          <div class="linux-line"><span class="out">Creating webapp ... <span style="color:#3fb950">done</span></span></div>
+          <div class="linux-line" style="margin-top:8px"><span class="cmd">$ docker ps</span></div>
+          <div class="linux-line"><span class="out" style="color:#58a6ff">CONTAINER ID  IMAGE          STATUS</span></div>
+          <div class="linux-line"><span class="out">a1b2c3d4e5f6  nginx:latest   Up 3h</span></div>
+          <div class="linux-line"><span class="out">b2c3d4e5f6a1  redis:7.0      Up 3h</span></div>
+          <div class="linux-line"><span class="out">c3d4e5f6a1b2  postgres:15    Up 3h</span></div>
+          <div class="linux-line" style="margin-top:8px"><span class="cmd">$ docker stats --no-stream</span></div>
+          <div class="linux-line"><span class="out">nginx    CPU: 0.3%  MEM: 12MB</span></div>
+          <div class="linux-line"><span class="out">redis    CPU: 0.1%  MEM: 8MB</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafana Dashboard -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">Grafana — System Monitoring</span>
+      </div>
+      <div class="screenshot-content grafana-dash">
+        <div class="grafana-title">📊 System Metrics — Last 24h</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+          <div style="background:#1a1a2e;border-radius:6px;padding:8px;text-align:center"><div style="font-size:8px;color:#e6750b">CPU</div><div style="font-size:18px;font-weight:700;color:#fff">23%</div></div>
+          <div style="background:#1a1a2e;border-radius:6px;padding:8px;text-align:center"><div style="font-size:8px;color:#3fb950">MEM</div><div style="font-size:18px;font-weight:700;color:#fff">42%</div></div>
+          <div style="background:#1a1a2e;border-radius:6px;padding:8px;text-align:center"><div style="font-size:8px;color:#58a6ff">DISK</div><div style="font-size:18px;font-weight:700;color:#fff">67%</div></div>
+        </div>
+        <div style="font-size:9px;color:#555;margin-bottom:6px">CPU USAGE %</div>
+        <div class="grafana-graph" id="grafanaGraph"></div>
+        <div style="margin-top:12px;background:#1a1a2e;border-radius:6px;padding:10px">
+          <div style="font-size:8px;color:#3fb950;margin-bottom:4px">● ALERTS — ALL CLEAR</div>
+          <div style="font-size:8px;color:#555">Last check: 2min ago | Uptime: 99.97%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CI/CD + Terraform -->
+    <div class="screenshot">
+      <div class="screenshot-header">
+        <div class="screenshot-dots">
+          <div class="screenshot-dot" style="background:#ff5f57"></div>
+          <div class="screenshot-dot" style="background:#febc2e"></div>
+          <div class="screenshot-dot" style="background:#28c840"></div>
+        </div>
+        <span class="screenshot-label">Terraform — Infrastructure as Code</span>
+      </div>
+      <div class="screenshot-content tf-term">
+        <div class="tf-line"><span style="color:#61afef">$ terraform init</span></div>
+        <div class="tf-line"><span class="tf-added">✓</span> Initializing provider plugins...</div>
+        <div class="tf-line"><span class="tf-added">✓</span> hashicorp/aws v5.0.0 installed</div>
+        <div class="tf-line" style="margin-top:6px"><span style="color:#61afef">$ terraform plan</span></div>
+        <div class="tf-line" style="color:#555"># aws_instance.web_server will be created</div>
+        <div class="tf-line"><span style="color:#3fb950">+</span> resource "aws_instance" "web" {</div>
+        <div class="tf-line"><span style="color:#3fb950">+</span>   ami           = "ami-0c55b159cbfafe1f0"</div>
+        <div class="tf-line"><span style="color:#3fb950">+</span>   instance_type = "t2.micro"</div>
+        <div class="tf-line"><span style="color:#3fb950">+</span>   tags = { Name = "yash-web-server" }</div>
+        <div class="tf-line">}</div>
+        <div class="tf-line" style="margin-top:6px"><span style="color:#61afef">$ terraform apply</span></div>
+        <div class="tf-line"><span class="tf-added">✓</span> aws_vpc.main: Creating...</div>
+        <div class="tf-line"><span class="tf-added">✓</span> aws_subnet.public: Creating...</div>
+        <div class="tf-line"><span class="tf-added">✓</span> aws_instance.web: Creating...</div>
+        <div class="tf-line"><span style="color:#3fb950;font-weight:700">Apply complete! 8 added, 0 changed.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Career Path</div>
+  <h2 class="section-title reveal">DevOps Roadmap</h2>
+  <div class="roadmap reveal" id="roadmap"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="max-width:1400px">
+  <div class="section-label reveal">Skills</div>
+  <h2 class="section-title reveal">Infrastructure<br>Intelligence</h2>
+  <div class="skills-grid reveal" id="skillsGrid"></div>
+</section>
+
+<!-- AWS SERVICES -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">AWS Expertise</div>
+  <h2 class="section-title reveal">AWS Services<br>I Work With</h2>
+  <p style="color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:32px" class="reveal">Click any service to explore details</p>
+  <div class="aws-grid reveal" id="awsGrid"></div>
+</section>
+
+<!-- CLOUD ARCH -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Architecture</div>
+  <h2 class="section-title reveal">Cloud Architecture<br>Gallery</h2>
+  <div class="arch-grid reveal">
+    <div class="arch-card">
+      <div class="arch-diagram">
+┌─────────────────────────────┐
+│         AWS VPC             │
+│  ┌──────────┐ ┌──────────┐ │
+│  │ Public   │ │ Private  │ │
+│  │ Subnet   │ │ Subnet   │ │
+│  │  [EC2]   │ │  [RDS]   │ │
+│  └────┬─────┘ └────┬─────┘ │
+│       │ NAT GW     │       │
+│  [IGW]└────────────┘       │
+└─────────────────────────────┘
+      </div>
+      <div class="arch-title">AWS VPC Architecture</div>
+      <div class="arch-desc">Virtual Private Cloud with public/private subnets, NAT gateway, Internet Gateway, and security groups.</div>
+      <div class="arch-tags"><span class="arch-tag">VPC</span><span class="arch-tag">Subnets</span><span class="arch-tag">NAT</span><span class="arch-tag">IGW</span></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-diagram">
+┌─────────────────────────────┐
+│    Kubernetes Cluster       │
+│  ┌──────────────────────┐   │
+│  │  Master Node         │   │
+│  │  API Server │ etcd   │   │
+│  │  Scheduler  │ CM     │   │
+│  └──────┬───────────────┘   │
+│  ┌──────┴──────┐            │
+│  │ Worker-01   │ Worker-02  │
+│  │ [Pod][Pod]  │ [Pod][Pod] │
+│  └─────────────┘            │
+└─────────────────────────────┘
+      </div>
+      <div class="arch-title">Kubernetes Cluster</div>
+      <div class="arch-desc">Master node with API server, etcd, scheduler + worker nodes running containerized workloads.</div>
+      <div class="arch-tags"><span class="arch-tag">Master</span><span class="arch-tag">Workers</span><span class="arch-tag">Pods</span><span class="arch-tag">Services</span></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-diagram">
+┌─────────────────────────────┐
+│      CI/CD Pipeline         │
+│                             │
+│  [GitHub] ──► [Jenkins]     │
+│     │              │        │
+│     │         [Docker Build]│
+│     │              │        │
+│     │      [Container Reg.] │
+│     │              │        │
+│     └──────► [K8s Deploy]   │
+└─────────────────────────────┘
+      </div>
+      <div class="arch-title">CI/CD Pipeline</div>
+      <div class="arch-desc">Automated pipeline: GitHub push → Jenkins → Docker Build → Registry → Kubernetes deployment.</div>
+      <div class="arch-tags"><span class="arch-tag">GitHub</span><span class="arch-tag">Jenkins</span><span class="arch-tag">Docker</span><span class="arch-tag">Deploy</span></div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-diagram">
+┌─────────────────────────────┐
+│    3-Tier AWS Application   │
+│                             │
+│  [CloudFront CDN]           │
+│        │                    │
+│  [ALB Load Balancer]        │
+│    ┌───┴───┐                │
+│  [EC2] [EC2] (Auto Scale)   │
+│        │                    │
+│    [RDS Multi-AZ]           │
+└─────────────────────────────┘
+      </div>
+      <div class="arch-title">3-Tier AWS Architecture</div>
+      <div class="arch-desc">CloudFront + ALB + EC2 Auto Scaling + RDS Multi-AZ for high availability and fault tolerance.</div>
+      <div class="arch-tags"><span class="arch-tag">ALB</span><span class="arch-tag">Auto Scale</span><span class="arch-tag">RDS</span><span class="arch-tag">CDN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TERMINAL -->
+<section style="max-width:1000px;margin:0 auto">
+  <div class="section-label reveal">Interactive</div>
+  <h2 class="section-title reveal">Live Terminal</h2>
+  <p style="color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:32px;margin-top:-32px" class="reveal">Type real Linux & DevOps commands below</p>
+  <div class="terminal reveal">
+    <div class="terminal-bar">
+      <div class="t-dot" style="background:#ff5f57"></div>
+      <div class="t-dot" style="background:#febc2e"></div>
+      <div class="t-dot" style="background:#28c840"></div>
+      <span class="terminal-title" style="color:var(--accent)">yash@cloud-server:~$</span>
+    </div>
+    <div class="terminal-body" id="termBody">
+      <div class="t-sys">Welcome to Yash's Terminal. Type "help" for commands.</div>
+    </div>
+    <div class="terminal-input-row">
+      <span class="t-prompt">$</span>
+      <input id="termInput" placeholder="Try: ls, docker ps, kubectl get nodes, free -h..." autocomplete="off" spellcheck="false">
+      <button class="t-run" onclick="runCmd()">RUN</button>
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB LIVE STATS -->
+<section id="github" style="max-width:1400px">
+  <div class="section-label reveal">Open Source</div>
+  <h2 class="section-title reveal">GitHub Activity</h2>
+  <div class="github-grid reveal">
+    <div class="github-card">
+      <div class="github-stat-title">CONTRIBUTION ACTIVITY — 2024</div>
+      <div class="contribution-grid" id="contribGrid"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)">
+        <span>Less</span>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,245,212,0.1)"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,245,212,0.3)"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,245,212,0.6)"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,245,212,0.9)"></div>
+        <span>More</span>
+      </div>
+    </div>
+    <div class="github-card">
+      <div class="github-stat-title">REPOSITORIES</div>
+      <div id="repoList"></div>
+      <a href="https://github.com/SabaleYashGit" target="_blank" style="display:inline-block;margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none">View all on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHATBOT -->
+<section id="chatbot" style="max-width:900px;margin:0 auto">
+  <div class="section-label reveal">AI-Powered</div>
+  <h2 class="section-title reveal">Ask AI About Me</h2>
+  <p style="color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;margin-bottom:32px;margin-top:-32px" class="reveal">Powered by Claude — ask anything about Yash's skills, projects, or background</p>
+  <div class="chatbot reveal">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <div class="chat-name">Yash AI Assistant</div>
+        <div class="chat-online">● Online — Powered by Claude</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot">Hi! I'm Yash's AI assistant. Ask me anything about his skills, experience, projects, or goals in Cloud & DevOps. 🚀</div>
+    </div>
+    <div class="chat-suggestions">
+      <span class="chat-chip" onclick="sendChip(this)">What AWS services does Yash know?</span>
+      <span class="chat-chip" onclick="sendChip(this)">Tell me about his Linux skills</span>
+      <span class="chat-chip" onclick="sendChip(this)">What projects has he worked on?</span>
+      <span class="chat-chip" onclick="sendChip(this)">Is he ready for a DevOps role?</span>
+    </div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="Ask about Yash's skills, projects, goals..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">SEND</button>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section style="max-width:900px;margin:0 auto">
+  <div class="section-label reveal">My Story</div>
+  <h2 class="section-title reveal">Learning Journey</h2>
+  <div class="timeline reveal" id="timeline"></div>
+</section>
+
+<!-- CERTS -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Certifications</div>
+  <h2 class="section-title reveal">Continuous Learning</h2>
+  <div class="certs-grid reveal">
+    <div class="cert-card"><div class="cert-icon">🐧</div><div class="cert-name">Linux – SevenMentor</div><span class="cert-status cert-done">Completed</span></div>
+    <div class="cert-card"><div class="cert-icon">🌐</div><div class="cert-name">CCNA – SevenMentor</div><span class="cert-status cert-done">Completed</span></div>
+    <div class="cert-card"><div class="cert-icon">☁️</div><div class="cert-name">AWS Cloud Training</div><span class="cert-status cert-wip">In Progress</span></div>
+    <div class="cert-card"><div class="cert-icon">🏆</div><div class="cert-name">CompTIA A+</div><span class="cert-status cert-wip">Pursuing</span></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Documents</div>
+  <h2 class="section-title reveal">Resume Download<br>Center</h2>
+  <div class="resume-grid reveal">
+    <div class="resume-card"><span class="resume-badge">Recommended</span><div class="resume-icon">📄</div><div class="resume-label">ATS Resume</div><div class="resume-desc">Keyword-optimized for applicant tracking systems</div><button class="resume-btn">Download PDF ↓</button></div>
+    <div class="resume-card"><div class="resume-icon">🎨</div><div class="resume-label">Creative Resume</div><div class="resume-desc">Visually rich for design-aware companies</div><button class="resume-btn">Download PDF ↓</button></div>
+    <div class="resume-card"><span class="resume-badge" style="color:#a78bfa;border-color:rgba(123,47,255,0.3);background:rgba(123,47,255,0.1)">Popular</span><div class="resume-icon">♾️</div><div class="resume-label">DevOps Resume</div><div class="resume-desc">Role-specific for DevOps & SRE positions</div><button class="resume-btn">Download PDF ↓</button></div>
+    <div class="resume-card"><div class="resume-icon">🎓</div><div class="resume-label">Internship Resume</div><div class="resume-desc">Tailored for internship & fresher applications</div><button class="resume-btn">Download PDF ↓</button></div>
+  </div>
+</section>
+
+<!-- AI RESUME ANALYZER -->
+<section style="max-width:900px;margin:0 auto">
+  <div class="section-label reveal">AI-Powered</div>
+  <h2 class="section-title reveal">Resume Analyzer</h2>
+  <div class="card reveal">
+    <label class="ai-drop" id="aiDrop" for="resumeFile">
+      <div class="ai-drop-icon">📄</div>
+      <div style="font-size:16px;font-weight:700;color:#94a3b8">Drop your resume PDF here</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;font-family:'Space Mono',monospace">or click to browse</div>
+      <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="analyzeResume(this)">
+    </label>
+    <div style="margin-top:16px;display:none;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:12px" id="aiLoading">
+      <div class="pulse" style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></div>
+      <span style="color:var(--accent)">AI is analyzing your resume...</span>
+    </div>
+    <div class="ai-result" id="aiResult"></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Security Focus</div>
+  <h2 class="section-title reveal">Security &<br>Monitoring</h2>
+  <div class="sec-grid reveal">
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">🔐</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">IAM & Access Control</div><div style="font-size:12px;color:var(--muted);line-height:1.7">Identity management, least privilege principles, role-based access control in AWS</div></div>
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">🛡️</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">Cloud Security</div><div style="font-size:12px;color:var(--muted);line-height:1.7">Security groups, NACLs, encryption at rest/transit, compliance foundations</div></div>
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">📊</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">Monitoring & Alerting</div><div style="font-size:12px;color:var(--muted);line-height:1.7">CloudWatch metrics, Prometheus, Grafana dashboards, alert configuration</div></div>
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">📜</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">Logging & Audit</div><div style="font-size:12px;color:var(--muted);line-height:1.7">CloudTrail, centralized logging, log analysis, audit trails for compliance</div></div>
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">🔍</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">SIEM Basics</div><div style="font-size:12px;color:var(--muted);line-height:1.7">Security information and event management fundamentals, threat detection</div></div>
+    <div class="sec-card"><div style="font-size:36px;margin-bottom:16px">🏗️</div><div style="font-size:17px;font-weight:700;margin-bottom:8px">Infrastructure Hardening</div><div style="font-size:12px;color:var(--muted);line-height:1.7">OS hardening, patch management, vulnerability scanning basics</div></div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Hands-On</div>
+  <h2 class="section-title reveal">Lab Environment</h2>
+  <div class="lab-grid reveal">
+    <div class="lab-card"><div class="lab-icon">💿</div><div class="lab-name">VMware Workstation</div><div class="lab-desc">VMs for Linux and networking labs</div></div>
+    <div class="lab-card"><div class="lab-icon">🌐</div><div class="lab-name">Cisco Packet Tracer</div><div class="lab-desc">Network simulation for CCNA</div></div>
+    <div class="lab-card"><div class="lab-icon">☁️</div><div class="lab-name">AWS Console</div><div class="lab-desc">Hands-on cloud management</div></div>
+    <div class="lab-card"><div class="lab-icon">🐧</div><div class="lab-name">Linux Terminal</div><div class="lab-desc">Daily driver for sysadmin</div></div>
+    <div class="lab-card"><div class="lab-icon">🐳</div><div class="lab-name">Docker Desktop</div><div class="lab-desc">Container dev and testing</div></div>
+    <div class="lab-card"><div class="lab-icon">💻</div><div class="lab-name">VS Code</div><div class="lab-desc">Scripts, configs, automation</div></div>
+    <div class="lab-card"><div class="lab-icon">🐙</div><div class="lab-name">GitHub</div><div class="lab-desc">Version control & showcase</div></div>
+    <div class="lab-card"><div class="lab-icon">📡</div><div class="lab-name">Wireshark</div><div class="lab-desc">Network packet analysis</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="max-width:1400px">
+  <div class="section-label reveal">Social Proof</div>
+  <h2 class="section-title reveal">Recommendations</h2>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div style="display:flex;align-items:center;gap:14px"><div class="testi-avatar">RD</div><div class="testi-info"><div class="testi-name">Rahul Deshmukh</div><div class="testi-role">Linux & Networking Trainer, SevenMentor</div></div></div>
+      <div class="testi-text">"Yash is one of the most dedicated students I've trained. His grasp of Linux internals and networking concepts is exceptional for a fresher. He consistently goes beyond the syllabus."</div>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="testi-card">
+      <div style="display:flex;align-items:center;gap:14px"><div class="testi-avatar">PK</div><div class="testi-info"><div class="testi-name">Priya Kulkarni</div><div class="testi-role">B.Sc CS Coordinator, SPPU</div></div></div>
+      <div class="testi-text">"Exceptional academic performance with an 8.45 CGPA. Yash demonstrates strong problem-solving ability and a self-driven approach to learning cloud technologies."</div>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="testi-card">
+      <div style="display:flex;align-items:center;gap:14px"><div class="testi-avatar">AS</div><div class="testi-info"><div class="testi-name">Amit Sharma</div><div class="testi-role">Cloud Study Group Peer</div></div></div>
+      <div class="testi-text">"Collaborated on AWS and Docker labs together. Yash's troubleshooting mindset and systematic approach to infrastructure challenges is genuinely impressive."</div>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="contact-inner">
+  <div class="section-label reveal" style="text-align:center">Contact</div>
+  <h2 class="section-title reveal" style="text-align:center">Let's Build<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Future Infrastructure</span></h2>
+  <p style="color:var(--muted);font-size:16px;line-height:1.8;max-width:600px;margin:0 auto" class="reveal">Open to Cloud, DevOps, Linux Administration, Infrastructure Support, Networking, and Data Center opportunities.</p>
+  <div class="contact-links reveal">
+    <a href="tel:+918805565232" class="contact-link cl-phone">📞 +91 8805565232</a>
+    <a href="mailto:sabaleyash51@gmail.com" class="contact-link cl-email">✉ sabaleyash51@gmail.com</a>
+    <a href="https://github.com/SabaleYashGit" target="_blank" class="contact-link cl-gh">🐙 GitHub</a>
+    <a href="https://www.linkedin.com/in/yash-bs" target="_blank" class="contact-link cl-li">💼 LinkedIn</a>
+  </div>
+</div>
+</section>
+
+<footer>© 2026 Yash Balasaheb Sabale — Cloud & DevOps Engineer | yashsabale.dev</footer>
+
+<script>
+// ── LOADER ──
+setTimeout(()=>{
+  const l=document.getElementById('loader')
+  l.style.transition='opacity 0.5s'
+  l.style.opacity='0'
+  setTimeout(()=>l.style.display='none',500)
+},3200)
+
+// ── CURSOR ──
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing')
+let mx=0,my=0,rx=0,ry=0
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-6+'px';cur.style.top=my-6+'px'})
+setInterval(()=>{rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px'},16)
+document.querySelectorAll('a,button,input,.card,.screenshot,.aws-card,.chat-chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.style.transform='scale(2)')
+  el.addEventListener('mouseleave',()=>cur.style.transform='scale(1)')
+})
+
+// ── BG CANVAS ──
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d')
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight
+const particles=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+0.3,dx:(Math.random()-.5)*.35,dy:(Math.random()-.5)*.35}))
+function drawBg(){
+  ctx.clearRect(0,0,W,H)
+  particles.forEach(p=>{
+    p.x+=p.dx;p.y+=p.dy
+    if(p.x<0||p.x>W)p.dx*=-1
+    if(p.y<0||p.y>H)p.dy*=-1
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+    ctx.fillStyle=accentHex+'90';ctx.fill()
+  })
+  particles.forEach((a,i)=>particles.slice(i+1).forEach(b=>{
+    const d=Math.hypot(a.x-b.x,a.y-b.y)
+    if(d<130){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)
+    ctx.strokeStyle=accentHex+Math.floor((1-d/130)*30).toString(16).padStart(2,'0')
+    ctx.lineWidth=0.4;ctx.stroke()}
+  }))
+  requestAnimationFrame(drawBg)
+}
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight})
+let accentHex='#00f5d4'
+drawBg()
+
+// ── THEMES ──
+const THEMES=[
+  {name:'Cyberpunk',accent:'#00f5d4',accent2:'#7b2fff',bg:'#050a0f',glow1:'#00f5d420',glow2:'#7b2fff20'},
+  {name:'Cloud Blue',accent:'#38bdf8',accent2:'#0ea5e9',bg:'#020a18',glow1:'#38bdf820',glow2:'#0ea5e920'},
+  {name:'Matrix Green',accent:'#4ade80',accent2:'#22c55e',bg:'#010d05',glow1:'#4ade8020',glow2:'#22c55e20'},
+  {name:'AI Purple',accent:'#c084fc',accent2:'#a855f7',bg:'#08020f',glow1:'#c084fc20',glow2:'#a855f720'},
+]
+const themesEl=document.getElementById('themes')
+THEMES.forEach((t,i)=>{
+  const btn=document.createElement('button')
+  btn.className='theme-btn'+(i===0?' active':'')
+  btn.style.background=t.accent
+  btn.title=t.name
+  btn.onclick=()=>{
+    document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'))
+    btn.classList.add('active')
+    document.documentElement.style.setProperty('--accent',t.accent)
+    document.documentElement.style.setProperty('--accent2',t.accent2)
+    document.documentElement.style.setProperty('--bg',t.bg)
+    document.documentElement.style.setProperty('--border',t.accent+'30')
+    document.documentElement.style.setProperty('--glow','0 0 40px '+t.accent+'25')
+    document.body.style.backgroundColor=t.bg
+    accentHex=t.accent
+  }
+  themesEl.appendChild(btn)
+})
+
+// ── SKILL BARS ──
+const skills=[['Linux Administration','92%'],['AWS Cloud','87%'],['Networking','89%'],['Troubleshooting','95%']]
+const sbEl=document.getElementById('skillBars')
+skills.forEach(([s,v])=>{
+  sbEl.innerHTML+=`<div class="skill-bar"><div class="skill-bar-top"><span>${s}</span><span style="color:var(--accent);font-family:'Space Mono',monospace">${v}</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:0" data-w="${v}"></div></div></div>`
+})
+setTimeout(()=>{document.querySelectorAll('.skill-bar-fill').forEach(el=>el.style.width=el.dataset.w)},3500)
+
+// ── STATS COUNTER ──
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=+el.dataset.target,suf=el.dataset.suffix||''
+    let cur2=0;const step=Math.ceil(target/60)
+    const t=setInterval(()=>{cur2+=step;if(cur2>=target){el.textContent=target+suf;clearInterval(t)}else el.textContent=cur2+suf},20)
+  })
+}
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible')
+      if(e.target.closest('[data-target]')||e.target.querySelector('[data-target]'))animateCounters()
+    }
+  })
+},{threshold:0.1})
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+// observe stats
+const statsSection=document.querySelector('.stats-grid')
+if(statsSection){
+  const so=new IntersectionObserver(([e])=>{if(e.isIntersecting){animateCounters();so.disconnect()}},{threshold:0.3})
+  so.observe(statsSection)
+}
+
+// ── ROADMAP ──
+const ROADMAP=[
+  {label:'Linux',done:true,icon:'🐧'},{label:'Networking',done:true,icon:'🌐'},
+  {label:'AWS',done:true,icon:'☁️'},{label:'Docker',done:true,icon:'🐳'},
+  {label:'Kubernetes',done:false,icon:'⎈'},{label:'DevOps',done:false,icon:'♾️'},{label:'SRE',done:false,icon:'🛰️'}
+]
+const rm=document.getElementById('roadmap')
+ROADMAP.forEach(({label,done,icon})=>{
+  rm.innerHTML+=`<div class="roadmap-step">
+    <div class="roadmap-node ${done?'done':'todo'}">${icon}${done?'<div class="roadmap-check">✓</div>':''}</div>
+    <div class="roadmap-label ${done?'done':'todo'}">${label}</div>
+    <div style="font-size:10px;color:${done?'#22c55e':'#374151'};font-family:'Space Mono',monospace">${done?'Done':'Next'}</div>
+  </div>`
+})
+
+// ── SKILLS GRID ──
+const SKILLS=[
+  {icon:'🐧',name:'Linux Administration',desc:'File systems, permissions, processes, networking, scripting'},
+  {icon:'☁️',name:'AWS EC2 / S3 / IAM',desc:'Cloud compute, storage, identity and access management'},
+  {icon:'🐳',name:'Docker',desc:'Containerization, Dockerfile, docker-compose, registries'},
+  {icon:'⎈',name:'Kubernetes',desc:'Pods, deployments, services, ingress, helm charts'},
+  {icon:'🏗️',name:'Terraform',desc:'Infrastructure as Code, state management, providers'},
+  {icon:'🌐',name:'Networking',desc:'TCP/IP, DNS, VPNs, subnetting, routing & switching'},
+  {icon:'⚙️',name:'CI/CD Pipelines',desc:'Jenkins, GitHub Actions, automated build and deploy'},
+  {icon:'📊',name:'Monitoring & Logging',desc:'Prometheus, Grafana, CloudWatch, ELK stack basics'},
+  {icon:'🔐',name:'Cloud Security',desc:'IAM policies, security groups, encryption, compliance'},
+  {icon:'📝',name:'Shell Scripting',desc:'Bash automation, cron jobs, system administration scripts'},
+  {icon:'🔧',name:'Routing & Switching',desc:'CCNA level networking, Cisco IOS, Packet Tracer labs'},
+  {icon:'🐙',name:'Git & GitHub',desc:'Version control, branching, pull requests, workflows'},
+]
+const sg=document.getElementById('skillsGrid')
+SKILLS.forEach(({icon,name,desc})=>{
+  sg.innerHTML+=`<div class="skill-card"><div class="skill-icon-box">${icon}</div><div class="skill-name">${name}</div><div class="skill-desc">${desc}</div></div>`
+})
+
+// ── AWS CARDS ──
+const AWS=[
+  {name:'EC2',full:'Elastic Compute Cloud',icon:'💻',desc:'Scalable virtual servers for hosting apps, web servers, and backend services. Used t2.micro and t2.small for labs and testing.'},
+  {name:'S3',full:'Simple Storage Service',icon:'🗄️',desc:'Object storage for files, backups, static website hosting. Configured bucket policies and versioning.'},
+  {name:'IAM',full:'Identity & Access Management',icon:'🔐',desc:'Created users, groups, roles, and policies. Implemented least privilege access and MFA for security.'},
+  {name:'VPC',full:'Virtual Private Cloud',icon:'🌐',desc:'Designed isolated networks with public/private subnets, security groups, NACLs, routing tables.'},
+  {name:'Lambda',full:'Serverless Functions',icon:'⚡',desc:'Event-driven serverless execution. Auto-scaling, pay-per-execution. Integrated with S3 and API Gateway.'},
+  {name:'CloudWatch',full:'Monitoring & Observability',icon:'📊',desc:'Configured metrics, logs, alarms and dashboards. Set up billing alerts and EC2 CPU monitoring.'},
+]
+const ag=document.getElementById('awsGrid')
+AWS.forEach(({name,full,icon,desc})=>{
+  const d=document.createElement('div')
+  d.className='aws-card'
+  d.innerHTML=`<div class="aws-card-icon">${icon}</div><div class="aws-card-name">${name}</div><div class="aws-card-full">${full}</div><div class="aws-card-desc">${desc}</div>`
+  d.onclick=()=>{document.querySelectorAll('.aws-card').forEach(c=>c.classList.remove('active'));d.classList.toggle('active')}
+  ag.appendChild(d)
+})
+
+// ── TERMINAL ──
+const CMDS={
+  ls:`bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  srv  sys  tmp  usr  var`,
+  pwd:`/home/yash`,whoami:`yash`,
+  'docker ps':`CONTAINER ID   IMAGE         STATUS\na1b2c3d4e5f6   nginx:latest  Up 3 hours\nb2c3d4e5f6a1   redis:7.0     Up 5 hours`,
+  'kubectl get nodes':`NAME          STATUS   ROLES           AGE\nmaster-node   Ready    control-plane   7d\nworker-01     Ready    <none>          7d\nworker-02     Ready    <none>          7d`,
+  'uname -a':`Linux yash-server 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux`,
+  'free -h':`              total   used   free\nMem:          15Gi    4.2Gi  9.8Gi\nSwap:          2.0Gi  0B     2.0Gi`,
+  'ip a':`2: eth0: <BROADCAST,MULTICAST,UP>\n    inet 192.168.1.10/24\n    inet6 fe80::1a2b:3c4d/64`,
+  'cat /etc/os-release':`NAME="Ubuntu"\nVERSION="22.04 LTS (Jammy Jellyfish)"\nID=ubuntu`,
+  'docker-compose up -d':`Creating network "app_default"\nCreating db     ... done\nCreating redis  ... done\nCreating webapp ... done`,
+  'kubectl get pods':`NAME                    READY   STATUS    AGE\nweb-app-7d9f-xk2p       1/1     Running   2d\nweb-app-7d9f-mn4q       1/1     Running   2d\nredis-5c6d-pq9r         1/1     Running   5d`,
+  'terraform plan':`Plan: 8 to add, 0 to change, 0 to destroy.`,
+  'df -h':`Filesystem   Size  Used Avail Use%\n/dev/sda1     50G   12G   36G  25%`,
+  'ps aux':`PID    COMMAND\n1234   nginx: master\n5678   redis-server\n9012   sshd`,
+  clear:'__CLEAR__',
+  help:`Available commands:\n  ls  pwd  whoami  uname -a  free -h  ip a  df -h  ps aux\n  docker ps  docker-compose up -d\n  kubectl get nodes  kubectl get pods\n  terraform plan  cat /etc/os-release  clear`
+}
+const termBody=document.getElementById('termBody')
+const termInput=document.getElementById('termInput')
+function addLine(cls,txt){const d=document.createElement('div');d.className='t-'+cls;d.textContent=txt;termBody.appendChild(d);termBody.scrollTop=termBody.scrollHeight}
+function runCmd(){
+  const cmd=termInput.value.trim();if(!cmd)return;termInput.value=''
+  const r=CMDS[cmd.toLowerCase()]
+  if(r==='__CLEAR__'){termBody.innerHTML='';return}
+  addLine('input','$ '+cmd)
+  if(r)addLine('output',r)
+  else addLine('error',`command not found: ${cmd}. Type "help" for available commands.`)
+}
+termInput.addEventListener('keydown',e=>{if(e.key==='Enter')runCmd()})
+
+// ── GITHUB CONTRIBUTIONS ──
+const cg=document.getElementById('contribGrid')
+for(let i=0;i<26*5;i++){
+  const c=document.createElement('div')
+  const r=Math.random()
+  c.className='contrib-cell'+(r>.92?' contrib-4':r>.8?' contrib-3':r>.65?' contrib-2':r>.45?' contrib-1':'')
+  cg.appendChild(c)
+}
+// repos
+const repos=[
+  {name:'linux-scripts',lang:'Shell',stars:'12'},
+  {name:'aws-notes',lang:'Markdown',stars:'8'},
+  {name:'docker-labs',lang:'Dockerfile',stars:'15'},
+  {name:'terraform-configs',lang:'HCL',stars:'6'},
+  {name:'networking-labs',lang:'Config',stars:'9'},
+]
+const rl=document.getElementById('repoList')
+repos.forEach(({name,lang,stars})=>{
+  rl.innerHTML+=`<div class="repo-item"><span class="repo-name">📦 ${name}</span><span class="repo-lang">${lang}</span><span class="repo-stars">★ ${stars}</span></div>`
+})
+
+// ── GRAFANA BARS ──
+const gg=document.getElementById('grafanaGraph')
+if(gg){const vals=[15,28,45,30,62,48,35,71,55,40,28,60,44,38,52,67,43,29,58,70,45,33,61,48,37,25]
+vals.forEach(v=>{const b=document.createElement('div');b.className='grafana-bar';b.style.height=v*0.7+'px';gg.appendChild(b)})}
+
+// ── TIMELINE ──
+const JOURNEY=[
+  {year:'2021',title:'Hardware Foundations',desc:'Computer assembly, diagnostics and hardware troubleshooting at component level.',icon:'🔧',done:true},
+  {year:'2022',title:'Networking Mastery',desc:'CCNA labs — routing, switching, IP addressing, Packet Tracer simulations.',icon:'🌐',done:true},
+  {year:'2023',title:'Linux Deep Dive',desc:'Linux administration, shell scripting, permissions, server management.',icon:'🐧',done:true},
+  {year:'2024',title:'Cloud Journey Begins',desc:'AWS fundamentals, EC2, S3, IAM, VPC, cloud security concepts.',icon:'☁️',done:true},
+  {year:'2025',title:'DevOps Path',desc:'Docker, Kubernetes, Terraform, CI/CD pipelines, automation workflows.',icon:'♾️',done:false},
+  {year:'2026',title:'SRE & Architecture',desc:'Site reliability engineering, cloud architecture design, production systems.',icon:'🛰️',done:false},
+]
+const tl=document.getElementById('timeline')
+JOURNEY.forEach(({year,title,desc,icon,done})=>{
+  tl.innerHTML+=`<div class="timeline-item">
+    <div class="timeline-dot ${done?'done':''}">${icon}${done?'<div class="roadmap-check" style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;color:#000;font-weight:900">✓</div>':''}</div>
+    <div class="timeline-content" style="${done?'':'opacity:0.4'}">
+      <div class="timeline-year">${year}</div>
+      <div class="timeline-title">${title}</div>
+      <div class="timeline-desc">${desc}</div>
+    </div>
+  </div>`
+})
+
+// ── AI CHATBOT ──
+const YASH_CONTEXT=`You are an AI assistant representing Yash Sabale's portfolio. Here are the key facts about Yash:
+
+NAME: Yash Balasaheb Sabale
+ROLE: Cloud & DevOps Engineer (fresher/junior level)
+EDUCATION: B.Sc Computer Science, Savitribai Phule Pune University, CGPA: 8.45
+CONTACT: sabaleyash51@gmail.com | +91 8805565232
+GITHUB: github.com/SabaleYashGit
+LINKEDIN: linkedin.com/in/yash-bs
+
+SKILLS & EXPERTISE:
+- Linux Administration (92% proficiency) - file systems, permissions, processes, shell scripting
+- AWS Cloud (87%) - EC2, S3, IAM, VPC, Lambda, CloudWatch
+- Networking (89%) - TCP/IP, CCNA certified, routing, switching, Packet Tracer
+- Docker - containerization, docker-compose
+- Kubernetes - learning, kubectl, pods, deployments
+- Terraform - Infrastructure as Code
+- CI/CD - Jenkins, GitHub Actions
+- Monitoring - Prometheus, Grafana, CloudWatch
+
+CERTIFICATIONS:
+- Linux – SevenMentor (Completed)
+- CCNA – SevenMentor (Completed)
+- AWS Cloud Training (In Progress)
+- CompTIA A+ (Pursuing)
+
+LEARNING JOURNEY:
+2021: Hardware, 2022: Networking, 2023: Linux, 2024: AWS Cloud, 2025: DevOps (Docker/K8s/Terraform), 2026: SRE
+
+PROJECTS:
+- Linux System Administration labs (permissions, file systems, bash scripting)
+- CCNA Networking Labs (routing, switching, Packet Tracer)
+- Hardware troubleshooting and system diagnostics
+- AWS EC2/S3/IAM/VPC hands-on labs
+- Docker container experiments
+- Kubernetes learning labs
+- Terraform configuration experiments
+
+GOALS: Become a Cloud Architect or SRE, master Kubernetes, achieve AWS Solutions Architect certification
+
+Answer questions about Yash concisely and professionally. Be encouraging and highlight his strengths. If asked about things not in the context, give a reasonable answer based on his profile. Keep responses under 150 words.`
+
+const chatMsgs=document.getElementById('chatMessages')
+const chatInput=document.getElementById('chatInput')
+
+function addChatMsg(text,isBot){
+  const div=document.createElement('div')
+  div.className='msg '+(isBot?'msg-bot':'msg-user')
+  div.textContent=text
+  chatMsgs.appendChild(div)
+  chatMsgs.scrollTop=chatMsgs.scrollHeight
+}
+
+function showTyping(){
+  const div=document.createElement('div')
+  div.className='msg msg-bot typing'
+  div.id='typing'
+  div.innerHTML='<span></span><span></span><span></span>'
+  chatMsgs.appendChild(div)
+  chatMsgs.scrollTop=chatMsgs.scrollHeight
+  return div
+}
+
+async function sendChat(){
+  const q=chatInput.value.trim();if(!q)return
+  chatInput.value=''
+  addChatMsg(q,false)
+  const t=showTyping()
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:200,
+        system:YASH_CONTEXT,
+        messages:[{role:'user',content:q}]
+      })
+    })
+    const d=await r.json()
+    t.remove()
+    addChatMsg(d.content?.[0]?.text||'Sorry, could not get response.',true)
+  }catch{t.remove();addChatMsg('Network error. Please try again.',true)}
+}
+
+function sendChip(el){chatInput.value=el.textContent;sendChat()}
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()})
+
+// ── AI RESUME ──
+async function analyzeResume(input){
+  const file=input.files[0];if(!file)return
+  const loading=document.getElementById('aiLoading')
+  const result=document.getElementById('aiResult')
+  loading.style.display='flex';result.style.display='none'
+  try{
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        messages:[{role:'user',content:[
+          {type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},
+          {type:'text',text:'You are an expert DevOps & Cloud recruiter. Analyze this resume and provide: 1) Overall Score (out of 10) 2) Top 3 Strengths 3) Top 3 Areas to Improve 4) Missing ATS Keywords for Cloud/DevOps roles 5) One-line Verdict. Be concise and actionable.'}
+        ]}]
+      })
+    })
+    const data=await resp.json()
+    loading.style.display='none';result.style.display='block'
+    result.textContent=data.content?.[0]?.text||'Could not analyze.'
+  }catch{loading.style.display='none';result.style.display='block';result.textContent='Analysis failed. Please try again.'}
+}
+
+// ── MOBILE: prevent scroll issues on inputs ──
+document.querySelectorAll('input').forEach(i=>{
+  i.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true})
+})
+</script>
+</body>
+</html>
